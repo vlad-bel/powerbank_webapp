@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:powerbank_webapp/core/di/injection.dart';
 import 'package:powerbank_webapp/core/router/router.gr.dart';
 import 'package:powerbank_webapp/core/util/screen_size.dart';
-import 'package:powerbank_webapp/feature/payment/domain/card_form_data.dart';
+import 'package:powerbank_webapp/feature/payment/domain/models/card_form_data.dart';
 import 'package:powerbank_webapp/feature/payment/presentation/bloc/payment_bloc.dart';
 import 'package:powerbank_webapp/feature/payment/presentation/view/card_form.dart';
 

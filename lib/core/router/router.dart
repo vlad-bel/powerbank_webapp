@@ -12,6 +12,6 @@ class AppRouter extends $AppRouter {
   @override
   List<AutoRoute> get routes => [
         AutoRoute(page: PaymentRoute.page, path: '/pay/:stationId', initial: true),
-        // AutoRoute(page: SuccessRoute.page, path: '/success'),
+        AutoRoute(page: SuccessRoute.page, path: '/success'),
       ];
 }

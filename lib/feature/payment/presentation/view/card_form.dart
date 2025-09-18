@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:powerbank_webapp/feature/payment/domain/card_form_data.dart';
+import 'package:powerbank_webapp/feature/payment/domain/models/card_form_data.dart';
 
 class CardForm extends StatefulWidget {
   final void Function(CardFormData data) onSubmit;
