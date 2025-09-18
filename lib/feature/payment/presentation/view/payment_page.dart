@@ -46,11 +46,6 @@ class _PaymentView extends StatelessWidget {
       builder: (context, state) {
         return LayoutBuilder(builder: (context, constraints) {
           final size = screenSizeFor(constraints.maxWidth);
-          final verticalPad = switch (size) {
-            ScreenSize.mobile => 16.0,
-            ScreenSize.tablet => 24.0,
-            ScreenSize.desktop => 32.0,
-          };
           final maxCardWidth = switch (size) {
             ScreenSize.mobile => 560.0,
             ScreenSize.tablet => 720.0,
@@ -95,26 +90,46 @@ class _PaymentView extends StatelessWidget {
           ],
         );
       case ScreenSize.tablet:
-        return Column(
-          children: [
-            _Header(),
-            const SizedBox(height: 16),
-            _PaymentOptions(),
-            const Spacer(),
-            _BottomBar(),
-          ],
-        );
+        return _wideUI();
       case ScreenSize.desktop:
-        return Column(
-          children: [
-            _Header(),
-            const SizedBox(height: 16),
-            _PaymentOptions(),
-            const Spacer(),
-            _BottomBar(),
-          ],
-        );
+        return _wideUI();
     }
+  }
+
+  Widget _wideUI() {
+    return SizedBox(
+      width: 600,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _Header(),
+          const SizedBox(height: 48),
+          _Separator(),
+          Row(
+            children: [
+              _PaymentOptions(),
+              const SizedBox(width: 32),
+              Column(
+                children: [
+                  SizedBox(
+                    width: 300,
+                    child: const _ApplePayButton(),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: 300,
+                    child: const _SelectCardButton(),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          _Separator(),
+          Spacer(),
+          Center(child: _SupportButton()),
+        ],
+      ),
+    );
   }
 }
 
@@ -218,43 +233,6 @@ class _PaymentOptions extends StatelessWidget {
     if (clean.length < 4) return '**** **** **** ****';
     return '**** **** **** ${clean.substring(clean.length - 4)}';
   }
-
-  Future<void> _openCardForm(BuildContext context) async {
-    final width = MediaQuery.of(context).size.width;
-    final isMobile = width < 600;
-    final bloc = context.read<PaymentBloc>();
-
-    Future<void> handleSubmit(CardFormData data) async {
-      bloc.add(PaymentEvent.submitCard(
-        cardholder: data.cardholder,
-        number: data.number,
-        expMonth: data.expMonth,
-        expYear: data.expYear,
-        cvc: data.cvc,
-      ));
-      Navigator.of(context).pop();
-    }
-
-    if (isMobile) {
-      await showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (_) => Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-          child: CardForm(onSubmit: handleSubmit),
-        ),
-      );
-    } else {
-      await showDialog(
-        context: context,
-        builder: (_) => AlertDialog(
-          title: const Text('Данные карты'),
-          content: SizedBox(width: 420, child: CardForm(onSubmit: handleSubmit)),
-        ),
-      );
-    }
-  }
 }
 
 class _BottomBar extends StatelessWidget {
@@ -330,7 +308,11 @@ class _SelectCardButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {},
+      onTap: () {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _openCardForm(context);
+        });
+      },
       borderRadius: BorderRadius.circular(14),
       child: Ink(
         padding: EdgeInsets.symmetric(vertical: 18),
@@ -354,6 +336,72 @@ class _SelectCardButton extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _openCardForm(BuildContext context) async {
+    final width = MediaQuery.of(context).size.width;
+    final isMobile = width < 600;
+    final bloc = context.read<PaymentBloc>();
+
+    Future<void> handleSubmit(CardFormData data) async {
+      bloc.add(PaymentEvent.submitCard(
+        cardholder: data.cardholder,
+        number: data.number,
+        expMonth: data.expMonth,
+        expYear: data.expYear,
+        cvc: data.cvc,
+      ));
+      Navigator.of(context).pop();
+    }
+
+    if (isMobile) {
+      await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        useRootNavigator: true,          // см. п.3
+        enableDrag: false,
+        useSafeArea: true,
+        backgroundColor: context.theme.appColors.appBackground,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+        ),
+        builder: (context) {
+          final kb = MediaQuery.of(context).viewInsets.bottom;
+
+          return AnimatedPadding(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            padding: EdgeInsets.only(bottom: kb),
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+              child: Material(
+                child: LayoutBuilder(
+                  builder: (ctx, constraints) {
+                    final maxH = constraints.maxHeight * 0.9; // не выше 90% экрана
+                    return ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: maxH),
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.zero,
+                        child: CardForm(
+                          onSubmit: (data) => handleSubmit(data),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    } else {
+      await showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          content: SizedBox(width: 420, child: CardForm(onSubmit: handleSubmit)),
+        ),
+      );
+    }
   }
 }
 

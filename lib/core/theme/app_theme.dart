@@ -17,6 +17,7 @@ final lightAppColors = AppColorsExtension(
   error: AppColors.red,
   separator: AppColors.grey3,
   applePayButton: AppColors.black1,
+  bottomSheetToggle: AppColors.grey4,
 );
 
 class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
@@ -30,6 +31,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     required this.error,
     required this.separator,
     required this.applePayButton,
+    required this.bottomSheetToggle,
   });
 
   final Color appBackground;
@@ -41,6 +43,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   final Color error;
   final Color separator;
   final Color applePayButton;
+  final Color bottomSheetToggle;
 
   @override
   ThemeExtension<AppColorsExtension> copyWith({
@@ -54,6 +57,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     Color? primary,
     Color? separator,
     Color? applePayButton,
+    Color? bottomSheetToggle,
   }) {
     return AppColorsExtension(
       appBackground: appBackground ?? this.appBackground,
@@ -65,6 +69,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       error: error ?? this.error,
       separator: separator ?? this.separator,
       applePayButton: applePayButton ?? this.applePayButton,
+      bottomSheetToggle: bottomSheetToggle ?? this.bottomSheetToggle,
     );
   }
 
@@ -87,6 +92,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       error: Color.lerp(error, other.error, t)!,
       separator: Color.lerp(separator, other.separator, t)!,
       applePayButton: Color.lerp(applePayButton, other.applePayButton, t)!,
+      bottomSheetToggle: Color.lerp(bottomSheetToggle, other.bottomSheetToggle, t)!,
     );
   }
 }

@@ -11,6 +11,16 @@ class AppStyles {
     fontWeight: FontWeight.w400,
   );
 
+  static const TextStyle titleS = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w400,
+  );
+
+  static const TextStyle button = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w300,
+  );
+
   static const TextStyle text = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w400,
