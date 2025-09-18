@@ -17,8 +17,25 @@ class $AssetsFontsGen {
   List<String> get values => [interRegular];
 }
 
+class $AssetsIconsGen {
+  const $AssetsIconsGen();
+
+  /// File path: assets/icons/ic_apple_logo.svg
+  String get icAppleLogo => 'assets/icons/ic_apple_logo.svg';
+
+  /// File path: assets/icons/ic_card.svg
+  String get icCard => 'assets/icons/ic_card.svg';
+
+  /// File path: assets/icons/ic_logo.svg
+  String get icLogo => 'assets/icons/ic_logo.svg';
+
+  /// List of all assets
+  List<String> get values => [icAppleLogo, icCard, icLogo];
+}
+
 class Assets {
   const Assets._();
 
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
+  static const $AssetsIconsGen icons = $AssetsIconsGen();
 }

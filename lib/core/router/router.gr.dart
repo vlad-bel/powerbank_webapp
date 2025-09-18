@@ -8,47 +8,98 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i3;
-import 'package:flutter/material.dart' as _i4;
-import 'package:powerbank_webapp/feature/payment/presentation/view/payment_page.dart'
+import 'package:auto_route/auto_route.dart' as _i4;
+import 'package:flutter/material.dart' as _i5;
+import 'package:powerbank_webapp/feature/payment/presentation/view/error_page.dart'
     as _i1;
-import 'package:powerbank_webapp/feature/payment/presentation/view/success_page.dart'
+import 'package:powerbank_webapp/feature/payment/presentation/view/payment_page.dart'
     as _i2;
+import 'package:powerbank_webapp/feature/payment/presentation/view/success_page.dart'
+    as _i3;
 
-abstract class $AppRouter extends _i3.RootStackRouter {
+abstract class $AppRouter extends _i4.RootStackRouter {
   $AppRouter({super.navigatorKey});
 
   @override
-  final Map<String, _i3.PageFactory> pagesMap = {
+  final Map<String, _i4.PageFactory> pagesMap = {
+    ErrorRoute.name: (routeData) {
+      final args = routeData.argsAs<ErrorRouteArgs>(
+          orElse: () => const ErrorRouteArgs());
+      return _i4.AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: _i1.ErrorPage(
+          key: args.key,
+          message: args.message,
+        ),
+      );
+    },
     PaymentRoute.name: (routeData) {
       final pathParams = routeData.inheritedPathParams;
       final args = routeData.argsAs<PaymentRouteArgs>(
           orElse: () =>
               PaymentRouteArgs(stationId: pathParams.getString('stationId')));
-      return _i3.AutoRoutePage<dynamic>(
+      return _i4.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: _i1.PaymentPage(
+        child: _i2.PaymentPage(
           key: args.key,
           stationId: args.stationId,
         ),
       );
     },
     SuccessRoute.name: (routeData) {
-      return _i3.AutoRoutePage<dynamic>(
+      return _i4.AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const _i2.SuccessPage(),
+        child: const _i3.SuccessPage(),
       );
     },
   };
 }
 
 /// generated route for
-/// [_i1.PaymentPage]
-class PaymentRoute extends _i3.PageRouteInfo<PaymentRouteArgs> {
+/// [_i1.ErrorPage]
+class ErrorRoute extends _i4.PageRouteInfo<ErrorRouteArgs> {
+  ErrorRoute({
+    _i5.Key? key,
+    String? message,
+    List<_i4.PageRouteInfo>? children,
+  }) : super(
+          ErrorRoute.name,
+          args: ErrorRouteArgs(
+            key: key,
+            message: message,
+          ),
+          initialChildren: children,
+        );
+
+  static const String name = 'ErrorRoute';
+
+  static const _i4.PageInfo<ErrorRouteArgs> page =
+      _i4.PageInfo<ErrorRouteArgs>(name);
+}
+
+class ErrorRouteArgs {
+  const ErrorRouteArgs({
+    this.key,
+    this.message,
+  });
+
+  final _i5.Key? key;
+
+  final String? message;
+
+  @override
+  String toString() {
+    return 'ErrorRouteArgs{key: $key, message: $message}';
+  }
+}
+
+/// generated route for
+/// [_i2.PaymentPage]
+class PaymentRoute extends _i4.PageRouteInfo<PaymentRouteArgs> {
   PaymentRoute({
-    _i4.Key? key,
+    _i5.Key? key,
     required String stationId,
-    List<_i3.PageRouteInfo>? children,
+    List<_i4.PageRouteInfo>? children,
   }) : super(
           PaymentRoute.name,
           args: PaymentRouteArgs(
@@ -61,8 +112,8 @@ class PaymentRoute extends _i3.PageRouteInfo<PaymentRouteArgs> {
 
   static const String name = 'PaymentRoute';
 
-  static const _i3.PageInfo<PaymentRouteArgs> page =
-      _i3.PageInfo<PaymentRouteArgs>(name);
+  static const _i4.PageInfo<PaymentRouteArgs> page =
+      _i4.PageInfo<PaymentRouteArgs>(name);
 }
 
 class PaymentRouteArgs {
@@ -71,7 +122,7 @@ class PaymentRouteArgs {
     required this.stationId,
   });
 
-  final _i4.Key? key;
+  final _i5.Key? key;
 
   final String stationId;
 
@@ -82,9 +133,9 @@ class PaymentRouteArgs {
 }
 
 /// generated route for
-/// [_i2.SuccessPage]
-class SuccessRoute extends _i3.PageRouteInfo<void> {
-  const SuccessRoute({List<_i3.PageRouteInfo>? children})
+/// [_i3.SuccessPage]
+class SuccessRoute extends _i4.PageRouteInfo<void> {
+  const SuccessRoute({List<_i4.PageRouteInfo>? children})
       : super(
           SuccessRoute.name,
           initialChildren: children,
@@ -92,5 +143,5 @@ class SuccessRoute extends _i3.PageRouteInfo<void> {
 
   static const String name = 'SuccessRoute';
 
-  static const _i3.PageInfo<void> page = _i3.PageInfo<void>(name);
+  static const _i4.PageInfo<void> page = _i4.PageInfo<void>(name);
 }

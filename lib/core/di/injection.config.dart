@@ -27,8 +27,8 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
-    gh.factory<_i680.PaymentBloc>(() => _i680.PaymentBloc());
     gh.factory<_i190.PaymentRepository>(() => _i190.PaymentRepository());
+    gh.factory<_i680.PaymentBloc>(() => _i680.PaymentBloc());
     gh.singleton<_i405.AppRouter>(() => _i405.AppRouter());
     return this;
   }

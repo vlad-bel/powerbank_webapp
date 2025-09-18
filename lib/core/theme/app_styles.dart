@@ -3,13 +3,24 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppStyles {
   static const TextStyle titleL = TextStyle(
-    fontSize: 22,
-    fontWeight: FontWeight.w700,
+    fontSize: 38,
+    fontWeight: FontWeight.w400,
   );
-  static const TextStyle titleS = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.w600,
+  static const TextStyle titleM = TextStyle(
+    fontSize: 26,
+    fontWeight: FontWeight.w400,
   );
+
+  static const TextStyle text = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+  );
+
+  static const TextStyle textS = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeight.w400,
+  );
+
   static const TextStyle subTitle = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w400,
@@ -28,7 +39,7 @@ class AppStyles {
     fontWeight: FontWeight.w600,
   );
 
-  static  TextStyle buttons = TextStyle(
+  static TextStyle buttons = TextStyle(
     fontSize: 18.sp,
     fontWeight: FontWeight.w600,
   );
