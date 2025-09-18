@@ -11,6 +11,8 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:powerbank_webapp/core/router/router.dart' as _i405;
+import 'package:powerbank_webapp/feature/payment/presentation/bloc/payment_bloc.dart'
+    as _i680;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -23,6 +25,7 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
+    gh.factory<_i680.PaymentBloc>(() => _i680.PaymentBloc());
     gh.singleton<_i405.AppRouter>(() => _i405.AppRouter());
     return this;
   }
