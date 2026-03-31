@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+      If you are serving your web app in a path other than the root, change the
+      href value below to reflect the base path you are serving from.
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+      The path provided below has to start and end with a slash "/" in order for
+      it to work correctly.
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+      For more details:
+      * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+      This is a placeholder for base href that will be replaced by the value of
+      the `--base-href` argument provided to `flutter build`.
+    -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
@@ -27,12 +28,63 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" href="favicon.png" />
 
   <title>powerbank_webapp</title>
   <link rel="manifest" href="manifest.json">
 </head>
+
 <body>
+  <script>
+    async function applePayAvailable() {
+      return !!(window.ApplePaySession && ApplePaySession.canMakePayments());
+    }
+
+    async function startApplePay(totalLabel, amount) {
+      if (!window.ApplePaySession || !ApplePaySession.canMakePayments()) {
+        return { ok: false, error: 'Apple Pay not available' };
+      }
+
+      const request = {
+        countryCode: 'NL',
+        currencyCode: 'EUR',
+        supportedNetworks: ['visa', 'masterCard', 'amex', 'maestro'],
+        merchantCapabilities: ['supports3DS'],
+        total: { label: totalLabel || 'Powerbank', amount: String(amount ?? '4.99') }
+      };
+
+      const session = new ApplePaySession(4, request);
+
+      session.onvalidatemerchant = async (event) => {
+        try {
+          const res = await fetch('/api/applepay/validate-merchant', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ validationURL: event.validationURL })
+          });
+          const merchantSession = await res.json();
+          session.completeMerchantValidation(merchantSession);
+        } catch (e) {
+          session.abort();
+        }
+      };
+
+      session.onpaymentauthorized = async (event) => {
+        // ApplePayPaymentToken (зашифрованные данные)
+        const token = event.payment.token;
+        const ok = await fetch('/api/applepay/charge', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token })
+        }).then(r => r.ok).catch(() => false);
+
+        session.completePayment(ok ? ApplePaySession.STATUS_SUCCESS : ApplePaySession.STATUS_FAILURE);
+      };
+
+      session.begin();
+      return { ok: true };
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
+
 </html>

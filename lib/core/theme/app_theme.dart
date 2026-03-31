@@ -11,10 +11,13 @@ final lightAppColors = AppColorsExtension(
   appBackground: AppColors.white,
   cardsBackground: AppColors.grey,
   textPrimary: AppColors.black,
-  textSecondary: AppColors.grey,
+  textSecondary: AppColors.black.withOpacity(0.2),
   textField: AppColors.grey1,
   textFieldIcons: AppColors.grey2,
   error: AppColors.red,
+  separator: AppColors.grey3,
+  applePayButton: AppColors.black1,
+  bottomSheetToggle: AppColors.grey4,
 );
 
 class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
@@ -26,6 +29,9 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     required this.textField,
     required this.textFieldIcons,
     required this.error,
+    required this.separator,
+    required this.applePayButton,
+    required this.bottomSheetToggle,
   });
 
   final Color appBackground;
@@ -35,6 +41,9 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   final Color textField;
   final Color textFieldIcons;
   final Color error;
+  final Color separator;
+  final Color applePayButton;
+  final Color bottomSheetToggle;
 
   @override
   ThemeExtension<AppColorsExtension> copyWith({
@@ -46,6 +55,9 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     Color? textFieldIcons,
     Color? error,
     Color? primary,
+    Color? separator,
+    Color? applePayButton,
+    Color? bottomSheetToggle,
   }) {
     return AppColorsExtension(
       appBackground: appBackground ?? this.appBackground,
@@ -55,6 +67,9 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       textField: textField ?? this.textField,
       textFieldIcons: textFieldIcons ?? this.textFieldIcons,
       error: error ?? this.error,
+      separator: separator ?? this.separator,
+      applePayButton: applePayButton ?? this.applePayButton,
+      bottomSheetToggle: bottomSheetToggle ?? this.bottomSheetToggle,
     );
   }
 
@@ -75,6 +90,9 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       textField: Color.lerp(textField, other.textField, t)!,
       textFieldIcons: Color.lerp(textFieldIcons, other.textFieldIcons, t)!,
       error: Color.lerp(error, other.error, t)!,
+      separator: Color.lerp(separator, other.separator, t)!,
+      applePayButton: Color.lerp(applePayButton, other.applePayButton, t)!,
+      bottomSheetToggle: Color.lerp(bottomSheetToggle, other.bottomSheetToggle, t)!,
     );
   }
 }

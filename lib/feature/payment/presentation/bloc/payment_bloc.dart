@@ -1,14 +1,20 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:powerbank_webapp/core/di/injection.dart';
+import 'package:powerbank_webapp/feature/payment/data/repository/payment_repository.dart';
+import 'package:powerbank_webapp/feature/payment/domain/models/payment_models.dart';
 
 part 'payment_bloc.freezed.dart';
 
 @freezed
 class PaymentEvent with _$PaymentEvent {
   const factory PaymentEvent.started({required String stationId}) = _Started;
+
   const factory PaymentEvent.chooseApplePay() = _ChooseApplePay;
+
   const factory PaymentEvent.openCardForm() = _OpenCardForm;
+
   const factory PaymentEvent.submitCard({
     required String cardholder,
     required String number,
@@ -16,6 +22,7 @@ class PaymentEvent with _$PaymentEvent {
     required String expYear,
     required String cvc,
   }) = _SubmitCard;
+
   const factory PaymentEvent.performPayment() = _PerformPayment;
 }
 
@@ -35,7 +42,7 @@ class PaymentState with _$PaymentState {
 
 @Injectable()
 class PaymentBloc extends Bloc<PaymentEvent, PaymentState> {
-  final PaymentRepository repo = Get.find();
+  final PaymentRepository repo = getIt.get<PaymentRepository>();
 
   PaymentBloc() : super(PaymentState.initial()) {
     on<_Started>((e, emit) async {
